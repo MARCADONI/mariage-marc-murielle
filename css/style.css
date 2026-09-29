@@ -1,0 +1,4481 @@
+/* =========================================================
+   MARC & MURIELLE
+   PAGE PRINCIPALE DU MARIAGE
+   02 JANVIER 2027
+========================================================= */
+
+
+/* =========================================================
+   1. RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    background: #170813;
+
+    color: #ffffff;
+}
+
+button,
+a {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   2. VARIABLES DE COULEURS
+========================================================= */
+
+:root {
+
+    --purple-black: #120710;
+
+    --purple-dark: #1d0a19;
+
+    --purple: #35102f;
+
+    --purple-light: #5c1f50;
+
+    --gold: #d5ad60;
+
+    --gold-light: #f1d79b;
+
+    --gold-dark: #a87a35;
+
+    --cream: #fff5df;
+
+    --white-soft: rgba(255, 255, 255, 0.85);
+
+}
+
+
+/* =========================================================
+   3. HERO PRINCIPAL
+========================================================= */
+
+.wedding-hero {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns:
+        48% 52%;
+
+    overflow: hidden;
+
+    background:
+        var(--purple-dark);
+
+}
+
+
+/* =========================================================
+   4. PHOTO GAUCHE
+========================================================= */
+
+.hero-photo {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    background:
+        #1a0917;
+
+}
+
+
+.hero-photo img {
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    inset: 0;
+
+    object-fit: cover;
+
+    /*
+       Permet de privilégier le couple
+       dans le cadrage.
+    */
+
+    object-position:
+        center center;
+
+    transform:
+        scale(1.07);
+
+    animation:
+        photoZoom
+        12s
+        ease-out
+        forwards;
+
+}
+
+
+/* Assombrissement élégant */
+
+.hero-photo::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(15, 5, 13, .08),
+            rgba(15, 5, 13, .05) 50%,
+            rgba(15, 5, 13, .55)
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* Transition photo → partie droite */
+
+.photo-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    background:
+
+        linear-gradient(
+            90deg,
+
+            transparent 55%,
+
+            rgba(29, 10, 25, .20) 72%,
+
+            rgba(29, 10, 25, .78) 93%,
+
+            #1d0a19 100%
+        );
+
+}
+
+
+/* =========================================================
+   5. PANNEAU DROIT
+========================================================= */
+
+.hero-information {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    padding:
+        45px
+        50px;
+
+    background:
+
+        radial-gradient(
+            circle at 45% 30%,
+            rgba(111, 38, 91, .35),
+            transparent 38%
+        ),
+
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(104, 48, 65, .18),
+            transparent 32%
+        ),
+
+        linear-gradient(
+            135deg,
+            #260d21,
+            #160812 70%
+        );
+
+}
+
+
+/* Texture très légère */
+
+.hero-information::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: .15;
+
+    pointer-events: none;
+
+    background-image:
+
+        radial-gradient(
+            rgba(235, 196, 116, .35)
+            1px,
+            transparent 1px
+        );
+
+    background-size:
+        65px
+        65px;
+
+}
+
+
+/* Bordure dorée verticale */
+
+.hero-information::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 8%;
+
+    width: 1px;
+
+    height: 84%;
+
+    background:
+
+        linear-gradient(
+            transparent,
+            rgba(218, 177, 94, .60),
+            transparent
+        );
+
+}
+
+
+/* =========================================================
+   6. HALO
+========================================================= */
+
+.hero-glow {
+
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    left: 50%;
+    top: 45%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(121, 40, 99, .18),
+            transparent 65%
+        );
+
+    filter:
+        blur(20px);
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================================
+   7. CONTENU DROIT
+========================================================= */
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    width: 100%;
+
+    max-width: 680px;
+
+    text-align: center;
+
+    animation:
+        contentReveal
+        1.8s
+        ease
+        forwards;
+
+}
+
+
+/* =========================================================
+   8. NOUS NOUS MARIONS
+========================================================= */
+
+.wedding-label {
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        11px;
+
+    font-weight: 500;
+
+    letter-spacing:
+        8px;
+
+    text-transform:
+        uppercase;
+
+}
+
+
+/* =========================================================
+   9. ORNEMENT DU HAUT
+========================================================= */
+
+.top-ornament {
+
+    margin:
+        13px
+        auto
+        5px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.top-ornament span:first-child,
+.top-ornament span:last-child {
+
+    width: 65px;
+
+    height: 1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold)
+        );
+
+}
+
+
+.top-ornament span:last-child {
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--gold),
+            transparent
+        );
+
+}
+
+
+.top-ornament .heart {
+
+    color:
+        var(--gold);
+
+    font-size:
+        8px;
+
+}
+
+
+/* =========================================================
+   10. MARC & MURIELLE
+========================================================= */
+
+.couple-name {
+
+    margin-top:
+        5px;
+
+    font-family:
+        "Italianno",
+        cursive;
+
+    font-size:
+        clamp(
+            80px,
+            8vw,
+            135px
+        );
+
+    line-height:
+        .90;
+
+    font-weight:
+        400;
+
+    color:
+        var(--gold-light);
+
+    text-shadow:
+
+        0 5px 25px
+        rgba(0, 0, 0, .50),
+
+        0 0 30px
+        rgba(213, 173, 96, .12);
+
+}
+
+
+.ampersand {
+
+    display:
+        inline-block;
+
+    margin:
+        0
+        7px;
+
+    font-size:
+        .65em;
+
+    color:
+        var(--gold);
+
+}
+
+
+/* =========================================================
+   11. ORNEMENT SOUS LES NOMS
+========================================================= */
+
+.name-decoration {
+
+    margin:
+        12px
+        auto;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+}
+
+
+.name-decoration
+span:first-child,
+
+.name-decoration
+span:last-child {
+
+    width:
+        95px;
+
+    height:
+        1px;
+
+}
+
+
+.name-decoration
+span:first-child {
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(213, 173, 96, .80)
+        );
+
+}
+
+
+.name-decoration
+span:last-child {
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(213, 173, 96, .80),
+            transparent
+        );
+
+}
+
+
+.name-decoration
+span:nth-child(2) {
+
+    color:
+        var(--gold);
+
+    font-size:
+        9px;
+
+}
+
+
+/* =========================================================
+   12. MESSAGE
+========================================================= */
+
+.love-message {
+
+    margin-top:
+        5px;
+
+    color:
+        rgba(255, 245, 223, .90);
+
+    font-size:
+        clamp(
+            17px,
+            1.5vw,
+            22px
+        );
+
+    font-style:
+        italic;
+
+    letter-spacing:
+        .8px;
+
+}
+
+
+/* =========================================================
+   13. BOUTON MUSIQUE
+========================================================= */
+
+.music-button {
+
+    position:
+        relative;
+
+    margin:
+        23px
+        auto
+        25px;
+
+    min-width:
+        220px;
+
+    height:
+        47px;
+
+    padding:
+        0
+        25px;
+
+    display:
+        inline-flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap:
+        11px;
+
+    overflow:
+        hidden;
+
+    border:
+
+        1px solid
+        rgba(218, 177, 94, .75);
+
+    border-radius:
+        50px;
+
+    background:
+
+        rgba(255, 255, 255, .025);
+
+    backdrop-filter:
+        blur(10px);
+
+    color:
+        var(--gold-light);
+
+    cursor:
+        pointer;
+
+    font-size:
+        10px;
+
+    font-weight:
+        600;
+
+    letter-spacing:
+        3px;
+
+    transition:
+
+        transform .35s ease,
+
+        background .35s ease,
+
+        box-shadow .35s ease,
+
+        border-color .35s ease;
+
+}
+
+
+/* Effet lumineux */
+
+.music-button::before {
+
+    content: "";
+
+    position:
+        absolute;
+
+    width:
+        80px;
+
+    height:
+        150px;
+
+    top:
+        -50px;
+
+    left:
+        -100px;
+
+    transform:
+        rotate(25deg);
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.15),
+            transparent
+        );
+
+    transition:
+        left .8s ease;
+
+}
+
+
+.music-button:hover {
+
+    transform:
+        translateY(-2px);
+
+    background:
+
+        rgba(213, 173, 96, .10);
+
+    border-color:
+        var(--gold-light);
+
+    box-shadow:
+
+        0 10px 35px
+        rgba(0, 0, 0, .25),
+
+        0 0 20px
+        rgba(213, 173, 96, .10);
+
+}
+
+
+.music-button:hover::before {
+
+    left:
+        120%;
+
+}
+
+
+.music-icon {
+
+    width:
+        24px;
+
+    height:
+        24px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+
+        1px solid
+        rgba(241, 215, 155, .55);
+
+    border-radius:
+        50%;
+
+    font-size:
+        8px;
+
+}
+
+
+.music-note {
+
+    font-size:
+        15px;
+
+    color:
+        var(--gold);
+
+}
+
+
+/* Musique en lecture */
+
+.music-button.playing {
+
+    background:
+
+        rgba(213, 173, 96, .13);
+
+    box-shadow:
+
+        0 0 25px
+        rgba(213, 173, 96, .12);
+
+}
+
+
+/* =========================================================
+   14. CARTE DATE
+========================================================= */
+
+.wedding-date-card {
+
+    position:
+        relative;
+
+    width:
+        min(
+            100%,
+            520px
+        );
+
+    min-height:
+        115px;
+
+    margin:
+        0
+        auto;
+
+    padding:
+        17px
+        15px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr auto 1fr auto 1fr;
+
+    align-items:
+        center;
+
+    border:
+
+        1px solid
+        rgba(213, 173, 96, .55);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, .045),
+            rgba(255, 255, 255, .015)
+        );
+
+    backdrop-filter:
+        blur(10px);
+
+    box-shadow:
+
+        inset 0 0 30px
+        rgba(255, 255, 255, .015),
+
+        0 15px 35px
+        rgba(0, 0, 0, .18);
+
+}
+
+
+/* Petits coins décoratifs */
+
+.wedding-date-card::before {
+
+    content:
+        "◆";
+
+    position:
+        absolute;
+
+    top:
+        -7px;
+
+    left:
+        50%;
+
+    transform:
+        translateX(-50%);
+
+    padding:
+        0
+        8px;
+
+    background:
+        #21101e;
+
+    color:
+        var(--gold);
+
+    font-size:
+        8px;
+
+}
+
+
+/* =========================================================
+   15. COLONNES DATE
+========================================================= */
+
+.date-column {
+
+    min-width:
+        0;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.date-icon {
+
+    margin-bottom:
+        4px;
+
+    color:
+        var(--gold);
+
+    font-size:
+        13px;
+
+}
+
+
+.date-label {
+
+    color:
+        rgba(255, 245, 223, .72);
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        3px;
+
+}
+
+
+.date-number {
+
+    margin-top:
+        3px;
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        42px;
+
+    line-height:
+        1;
+
+    font-weight:
+        500;
+
+}
+
+
+.date-year {
+
+    margin-top:
+        5px;
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        27px;
+
+    line-height:
+        1;
+
+    font-weight:
+        500;
+
+    letter-spacing:
+        3px;
+
+}
+
+
+.date-time {
+
+    margin-top:
+        5px;
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        25px;
+
+    line-height:
+        1;
+
+    font-weight:
+        500;
+
+    white-space:
+        nowrap;
+
+}
+
+
+/* Séparateurs */
+
+.date-divider {
+
+    width:
+        1px;
+
+    height:
+        65px;
+
+    background:
+
+        linear-gradient(
+            transparent,
+            rgba(213, 173, 96, .60),
+            transparent
+        );
+
+}
+
+
+/* =========================================================
+   16. AVANT DE NOUS DIRE OUI
+========================================================= */
+
+.countdown-heading {
+
+    margin:
+        24px
+        auto
+        13px;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap:
+        13px;
+
+}
+
+
+.countdown-heading p {
+
+    color:
+        rgba(241, 215, 155, .85);
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        4px;
+
+    white-space:
+        nowrap;
+
+}
+
+
+.countdown-heading span {
+
+    width:
+        55px;
+
+    height:
+        1px;
+
+}
+
+
+.countdown-heading
+span:first-child {
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(213,173,96,.65)
+        );
+
+}
+
+
+.countdown-heading
+span:last-child {
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(213,173,96,.65),
+            transparent
+        );
+
+}
+
+
+/* =========================================================
+   17. COMPTE À REBOURS
+========================================================= */
+
+.countdown {
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        flex-start;
+
+    gap:
+        18px;
+
+}
+
+
+.countdown-item {
+
+    min-width:
+        65px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+}
+
+
+.countdown-item strong {
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        35px;
+
+    line-height:
+        1;
+
+    font-weight:
+        400;
+
+    font-variant-numeric:
+        tabular-nums;
+
+    text-shadow:
+
+        0 0 15px
+        rgba(213, 173, 96, .10);
+
+}
+
+
+.countdown-item span {
+
+    margin-top:
+        8px;
+
+    color:
+        rgba(255,255,255,.58);
+
+    font-size:
+        8px;
+
+    letter-spacing:
+        2px;
+
+}
+
+
+.countdown-separator {
+
+    margin-top:
+        3px;
+
+    color:
+        rgba(213,173,96,.65);
+
+    font-size:
+        25px;
+
+    font-weight:
+        300;
+
+}
+
+
+/* =========================================================
+   18. DÉCOUVRIR NOTRE JOURNÉE
+========================================================= */
+
+.discover-button {
+
+    width:
+        fit-content;
+
+    margin:
+        28px
+        auto
+        0;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+    color:
+        rgba(241, 215, 155, .85);
+
+    text-decoration:
+        none;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        4px;
+
+    transition:
+        color .3s ease;
+
+}
+
+
+.discover-button:hover {
+
+    color:
+        #ffffff;
+
+}
+
+
+.discover-arrow {
+
+    width:
+        30px;
+
+    height:
+        30px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+
+        1px solid
+        rgba(213, 173, 96, .45);
+
+    border-radius:
+        50%;
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        13px;
+
+    animation:
+        discoverBounce
+        2s
+        infinite;
+
+}
+
+
+/* =========================================================
+   19. SECTION NOTRE JOURNÉE
+========================================================= */
+
+.our-day {
+
+    position:
+        relative;
+
+    min-height:
+        65vh;
+
+    padding:
+        100px
+        25px;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    text-align:
+        center;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 30%,
+            rgba(126, 76, 102, .08),
+            transparent 35%
+        ),
+
+        #f8f2e7;
+
+    color:
+        #35102f;
+
+}
+
+
+/* =========================================================
+   20. INTRO SECTION
+========================================================= */
+
+.section-introduction {
+
+    max-width:
+        700px;
+
+}
+
+
+.section-small-title {
+
+    color:
+        #a87836;
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        6px;
+
+}
+
+
+.section-introduction h2 {
+
+    margin-top:
+        5px;
+
+    font-family:
+        "Italianno",
+        cursive;
+
+    font-size:
+        clamp(
+            70px,
+            8vw,
+            105px
+        );
+
+    line-height:
+        1;
+
+    font-weight:
+        400;
+
+    color:
+        #4a173f;
+
+}
+
+
+.section-decoration {
+
+    margin:
+        15px
+        auto
+        20px;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    color:
+        #b68842;
+
+}
+
+
+.section-decoration
+span:first-child,
+
+.section-decoration
+span:last-child {
+
+    width:
+        80px;
+
+    height:
+        1px;
+
+    background:
+        #c19b5a;
+
+}
+
+
+.section-decoration
+span:nth-child(2) {
+
+    font-size:
+        9px;
+
+}
+
+
+.section-introduction p {
+
+    max-width:
+        500px;
+
+    margin:
+        auto;
+
+    color:
+        #725b6c;
+
+    font-size:
+        18px;
+
+    line-height:
+        1.7;
+
+}
+
+
+/* =========================================================
+   21. ANIMATIONS
+========================================================= */
+
+@keyframes photoZoom {
+
+    from {
+
+        transform:
+            scale(1.07);
+
+    }
+
+    to {
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes contentReveal {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            translateY(30px);
+
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes discoverBounce {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(6px);
+
+    }
+
+}
+
+
+/* =========================================================
+   22. TABLETTES
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .wedding-hero {
+
+        grid-template-columns:
+            45% 55%;
+
+    }
+
+
+    .hero-information {
+
+        padding:
+            40px
+            30px;
+
+    }
+
+
+    .couple-name {
+
+        font-size:
+            clamp(
+                75px,
+                9vw,
+                110px
+            );
+
+    }
+
+
+    .wedding-date-card {
+
+        max-width:
+            480px;
+
+    }
+
+}
+
+
+/* =========================================================
+   23. MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    /*
+       Sur mobile on ne garde PAS
+       deux petites colonnes.
+
+       La photo passe au-dessus
+       et les informations en dessous.
+    */
+
+    .wedding-hero {
+
+        display:
+            block;
+
+        min-height:
+            auto;
+
+    }
+
+
+    /* ===============================
+       PHOTO
+    =============================== */
+
+    .hero-photo {
+
+        width:
+            100%;
+
+        height:
+            65svh;
+
+        min-height:
+            480px;
+
+    }
+
+
+    .hero-photo img {
+
+        object-position:
+            center center;
+
+    }
+
+
+    .hero-photo::before {
+
+        background:
+
+            linear-gradient(
+                180deg,
+
+                rgba(15,5,13,.05),
+
+                rgba(15,5,13,.05) 55%,
+
+                rgba(29,10,25,.95) 100%
+            );
+
+    }
+
+
+    .photo-overlay {
+
+        background:
+
+            linear-gradient(
+                180deg,
+
+                transparent 55%,
+
+                rgba(29,10,25,.40) 75%,
+
+                #1d0a19 100%
+            );
+
+    }
+
+
+    /* ===============================
+       INFORMATIONS
+    =============================== */
+
+    .hero-information {
+
+        min-height:
+            auto;
+
+        margin-top:
+            -2px;
+
+        padding:
+
+            20px
+            20px
+            55px;
+
+    }
+
+
+    .hero-information::after {
+
+        display:
+            none;
+
+    }
+
+
+    .hero-content {
+
+        max-width:
+            560px;
+
+    }
+
+
+    /* ===============================
+       TITRE
+    =============================== */
+
+    .wedding-label {
+
+        font-size:
+            9px;
+
+        letter-spacing:
+            5px;
+
+    }
+
+
+    .couple-name {
+
+        font-size:
+            clamp(
+                70px,
+                20vw,
+                105px
+            );
+
+    }
+
+
+    .love-message {
+
+        font-size:
+            17px;
+
+    }
+
+
+    /* ===============================
+       MUSIQUE
+    =============================== */
+
+    .music-button {
+
+        margin-top:
+            20px;
+
+        min-width:
+            210px;
+
+    }
+
+
+    /* ===============================
+       DATE
+    =============================== */
+
+    .wedding-date-card {
+
+        width:
+            100%;
+
+        max-width:
+            500px;
+
+        min-height:
+            105px;
+
+    }
+
+
+    .date-number {
+
+        font-size:
+            36px;
+
+    }
+
+
+    .date-year {
+
+        font-size:
+            23px;
+
+    }
+
+
+    .date-time {
+
+        font-size:
+            20px;
+
+    }
+
+
+    /* ===============================
+       COUNTDOWN
+    =============================== */
+
+    .countdown {
+
+        gap:
+            10px;
+
+    }
+
+
+    .countdown-item {
+
+        min-width:
+            52px;
+
+    }
+
+
+    .countdown-item strong {
+
+        font-size:
+            29px;
+
+    }
+
+
+    .countdown-separator {
+
+        font-size:
+            20px;
+
+    }
+
+}
+
+
+/* =========================================================
+   24. PETITS TÉLÉPHONES
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .hero-photo {
+
+        height:
+            58svh;
+
+        min-height:
+            430px;
+
+    }
+
+
+    .hero-information {
+
+        padding:
+
+            15px
+            14px
+            45px;
+
+    }
+
+
+    .couple-name {
+
+        font-size:
+            clamp(
+                62px,
+                19vw,
+                85px
+            );
+
+    }
+
+
+    .ampersand {
+
+        margin:
+            0
+            2px;
+
+    }
+
+
+    /* DATE */
+
+    .wedding-date-card {
+
+        padding:
+            14px
+            6px;
+
+        min-height:
+            100px;
+
+    }
+
+
+    .date-divider {
+
+        height:
+            55px;
+
+    }
+
+
+    .date-label {
+
+        font-size:
+            7px;
+
+        letter-spacing:
+            2px;
+
+    }
+
+
+    .date-number {
+
+        font-size:
+            32px;
+
+    }
+
+
+    .date-year {
+
+        font-size:
+            20px;
+
+        letter-spacing:
+            2px;
+
+    }
+
+
+    .date-time {
+
+        font-size:
+            17px;
+
+    }
+
+
+    /* COUNTDOWN */
+
+    .countdown-heading {
+
+        gap:
+            7px;
+
+    }
+
+
+    .countdown-heading p {
+
+        font-size:
+            7px;
+
+        letter-spacing:
+            2.5px;
+
+    }
+
+
+    .countdown-heading span {
+
+        width:
+            25px;
+
+    }
+
+
+    .countdown {
+
+        gap:
+            4px;
+
+    }
+
+
+    .countdown-item {
+
+        min-width:
+            48px;
+
+    }
+
+
+    .countdown-item strong {
+
+        font-size:
+            26px;
+
+    }
+
+
+    .countdown-item span {
+
+        font-size:
+            6px;
+
+        letter-spacing:
+            1px;
+
+    }
+
+
+    .countdown-separator {
+
+        margin-top:
+            2px;
+
+        font-size:
+            19px;
+
+    }
+
+
+    .discover-button {
+
+        font-size:
+            7px;
+
+        letter-spacing:
+            2.5px;
+
+    }
+
+}
+
+
+/* =========================================================
+   25. TRÈS PETITS ÉCRANS
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .hero-information {
+
+        padding-left:
+            10px;
+
+        padding-right:
+            10px;
+
+    }
+
+
+    .couple-name {
+
+        font-size:
+            60px;
+
+    }
+
+
+    .music-button {
+
+        min-width:
+            190px;
+
+        padding:
+            0
+            16px;
+
+        font-size:
+            8px;
+
+    }
+
+
+    .countdown {
+
+        gap:
+            2px;
+
+    }
+
+
+    .countdown-item {
+
+        min-width:
+            44px;
+
+    }
+
+
+    .countdown-item strong {
+
+        font-size:
+            23px;
+
+    }
+
+}
+
+
+/* =========================================================
+   26. ACCESSIBILITÉ
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation-duration:
+            .01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        scroll-behavior:
+            auto !important;
+
+        transition-duration:
+            .01ms !important;
+    }
+
+}
+
+/* =========================================================
+   NOTRE JOURNÉE — TIMELINE
+========================================================= */
+
+.day-container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+}
+
+
+/* Plus d'espace pour accueillir la timeline */
+
+.our-day {
+    min-height: 100vh;
+    padding: 110px 20px 130px;
+    align-items: flex-start;
+}
+
+
+/* =========================================================
+   TIMELINE
+========================================================= */
+
+.wedding-timeline {
+    position: relative;
+
+    width: min(850px, 100%);
+
+    margin: 90px auto 0;
+}
+
+
+/* Ligne verticale */
+
+.wedding-timeline::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    left: 50%;
+
+    width: 1px;
+
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent,
+            rgba(181, 138, 69, .55) 5%,
+            rgba(181, 138, 69, .55) 95%,
+            transparent
+        );
+}
+
+
+/* =========================================================
+   ÉVÉNEMENT
+========================================================= */
+
+.timeline-event {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 430px;
+
+    display: flex;
+
+    align-items: center;
+
+    margin-bottom: 70px;
+}
+
+
+/*
+   Premier et troisième événement à gauche
+*/
+
+.timeline-event:nth-child(odd) {
+    justify-content: flex-start;
+}
+
+
+/*
+   Deuxième événement à droite
+*/
+
+.timeline-event:nth-child(even) {
+    justify-content: flex-end;
+}
+
+
+/* =========================================================
+   MARQUEUR CENTRAL
+========================================================= */
+
+.timeline-marker {
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(45deg);
+
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+
+    place-items: center;
+
+    z-index: 5;
+
+    background: #f8f2e7;
+
+    border: 1px solid #b58a45;
+
+    box-shadow:
+        0 0 0 8px #f8f2e7,
+        0 8px 25px rgba(82, 35, 68, .12);
+}
+
+
+.timeline-marker span {
+    transform: rotate(-45deg);
+
+    color: #7b4b65;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   CARTE
+========================================================= */
+
+.timeline-card {
+    position: relative;
+
+    width: 43%;
+
+    min-height: 390px;
+
+    padding:
+        45px
+        35px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        rgba(255, 253, 247, .88);
+
+    border:
+        1px solid
+        rgba(181, 138, 69, .35);
+
+    box-shadow:
+        0 25px 70px
+        rgba(63, 25, 53, .08);
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease,
+        border-color .45s ease;
+}
+
+
+/* Coin décoratif */
+
+.timeline-card::before,
+.timeline-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 30px;
+    height: 30px;
+}
+
+
+.timeline-card::before {
+    top: 12px;
+    left: 12px;
+
+    border-top: 1px solid #b58a45;
+    border-left: 1px solid #b58a45;
+}
+
+
+.timeline-card::after {
+    right: 12px;
+    bottom: 12px;
+
+    border-right: 1px solid #b58a45;
+    border-bottom: 1px solid #b58a45;
+}
+
+
+/* Hover */
+
+.timeline-card:hover {
+    transform: translateY(-8px);
+
+    border-color:
+        rgba(181, 138, 69, .70);
+
+    box-shadow:
+        0 35px 80px
+        rgba(63, 25, 53, .14);
+}
+
+
+/* =========================================================
+   TEXTES DES ÉVÉNEMENTS
+========================================================= */
+
+.event-number {
+    margin-bottom: 15px;
+
+    color: #b58a45;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+}
+
+
+.event-icon {
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 10px;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+        1px solid
+        rgba(181, 138, 69, .45);
+
+    border-radius: 50%;
+
+    color: #8b667d;
+
+    font-size: 17px;
+}
+
+
+.timeline-card h3 {
+    margin-top: 5px;
+
+    font-family:
+        "Italianno",
+        cursive;
+
+    color: #4b193f;
+
+    font-size: 52px;
+
+    font-weight: 400;
+
+    line-height: .95;
+}
+
+
+.event-time {
+    margin-top: 17px;
+
+    color: #a87836;
+
+    font-size: 20px;
+
+    letter-spacing: 4px;
+}
+
+
+.event-divider {
+    width: 55px;
+    height: 1px;
+
+    margin: 17px auto;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #b58a45,
+            transparent
+        );
+}
+
+
+.event-place {
+    color: #4b193f;
+
+    font-size: 19px;
+
+    font-weight: 600;
+}
+
+
+.event-address {
+    margin-top: 4px;
+
+    color: #856f7e;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   LIEU À CONFIRMER
+========================================================= */
+
+.location-pending {
+    margin-top: 23px;
+
+    padding:
+        10px
+        17px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    border:
+        1px solid
+        rgba(181, 138, 69, .35);
+
+    color: #9b743a;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+}
+
+
+.location-pending span {
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   CARTE ÉGLISE
+========================================================= */
+
+.featured-event {
+    background:
+        linear-gradient(
+            145deg,
+            #35102f,
+            #1d0a19
+        );
+
+    border-color:
+        rgba(213, 173, 96, .55);
+
+    box-shadow:
+        0 30px 80px
+        rgba(48, 14, 41, .18);
+}
+
+
+.featured-event h3 {
+    color: #f1d79b;
+}
+
+
+.featured-event .event-place {
+    color: #fff5df;
+}
+
+
+.featured-event .event-address {
+    color:
+        rgba(255, 245, 223, .65);
+}
+
+
+.featured-event .event-icon {
+    color: #f1d79b;
+
+    border-color:
+        rgba(213, 173, 96, .55);
+}
+
+
+/* =========================================================
+   VERSET
+========================================================= */
+
+.bible-verse {
+    position: relative;
+
+    max-width: 280px;
+
+    margin:
+        22px auto
+        3px;
+
+    padding:
+        14px 5px 5px;
+
+    border: none;
+}
+
+
+.quote-mark {
+    position: absolute;
+
+    top: -10px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-family: Georgia, serif;
+
+    color:
+        rgba(213, 173, 96, .35);
+
+    font-size: 50px;
+}
+
+
+.bible-verse p {
+    position: relative;
+
+    color:
+        rgba(255, 245, 223, .88);
+
+    font-size: 15px;
+
+    font-style: italic;
+
+    line-height: 1.5;
+}
+
+
+.bible-verse cite {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #d5ad60;
+
+    font-size: 10px;
+
+    font-style: normal;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   FIN TIMELINE
+========================================================= */
+
+.timeline-ending {
+    text-align: center;
+
+    margin-top: 20px;
+}
+
+
+.ending-symbol {
+    width: 85px;
+    height: 85px;
+
+    margin: auto;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+        1px solid
+        rgba(181, 138, 69, .55);
+
+    border-radius: 50%;
+
+    font-family:
+        "Italianno",
+        cursive;
+
+    color: #4b193f;
+
+    font-size: 30px;
+}
+
+
+.ending-symbol span {
+    color: #b58a45;
+}
+
+
+.timeline-ending p {
+    margin-top: 15px;
+
+    color: #a87836;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+}
+
+
+/* =========================================================
+   APPARITION AU SCROLL
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform:
+        translateY(45px);
+
+    transition:
+        opacity .9s ease,
+        transform .9s ease;
+}
+
+
+.reveal.visible {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .our-day {
+        padding:
+            80px
+            16px
+            100px;
+    }
+
+
+    .wedding-timeline {
+        margin-top: 65px;
+    }
+
+
+    /*
+       Timeline sur le côté gauche
+       pour gagner de la place.
+    */
+
+    .wedding-timeline::before {
+        left: 25px;
+
+        transform: none;
+    }
+
+
+    .timeline-event,
+    .timeline-event:nth-child(odd),
+    .timeline-event:nth-child(even) {
+        min-height: auto;
+
+        justify-content: flex-end;
+
+        margin-bottom: 65px;
+    }
+
+
+    .timeline-marker {
+        left: 25px;
+
+        top: 55px;
+
+        width: 42px;
+        height: 42px;
+
+        transform:
+            translateX(-50%)
+            rotate(45deg);
+    }
+
+
+    .timeline-card {
+        width:
+            calc(100% - 65px);
+
+        min-height: auto;
+
+        padding:
+            38px
+            22px;
+    }
+
+
+    .timeline-card h3 {
+        font-size: 46px;
+    }
+
+
+    .featured-event {
+        padding-top: 42px;
+        padding-bottom: 42px;
+    }
+
+}
+
+
+/* =========================================================
+   PETITS MOBILES
+========================================================= */
+
+@media (max-width: 430px) {
+
+    .section-introduction h2 {
+        font-size: 68px;
+    }
+
+
+    .section-introduction p {
+        font-size: 16px;
+    }
+
+
+    .timeline-card {
+        width:
+            calc(100% - 55px);
+
+        padding:
+            35px
+            15px;
+    }
+
+
+    .wedding-timeline::before {
+        left: 19px;
+    }
+
+
+    .timeline-marker {
+        left: 19px;
+
+        width: 36px;
+        height: 36px;
+    }
+
+
+    .timeline-marker span {
+        font-size: 9px;
+    }
+
+
+    .timeline-card h3 {
+        font-size: 42px;
+    }
+
+
+    .event-time {
+        font-size: 18px;
+    }
+
+}
+
+/* =========================================================
+   BOUTON ITINÉRAIRE
+========================================================= */
+
+.location-button {
+    position: relative;
+
+    margin-top: 23px;
+
+    padding: 12px 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    border: 1px solid rgba(181, 138, 69, .55);
+
+    color: #8b6330;
+
+    background: transparent;
+
+    text-decoration: none;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 2.5px;
+
+    transition:
+        background .35s ease,
+        color .35s ease,
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+
+.location-icon {
+    font-size: 16px;
+    color: #b58a45;
+}
+
+
+.location-button:hover {
+    transform: translateY(-3px);
+
+    background: #4b193f;
+
+    border-color: #4b193f;
+
+    color: #f1d79b;
+
+    box-shadow:
+        0 10px 30px
+        rgba(75, 25, 63, .15);
+}
+
+
+.location-button:hover .location-icon {
+    color: #f1d79b;
+}
+
+/* =========================================================
+   DRESS CODE
+========================================================= */
+
+.dress-code-section {
+    position: relative;
+
+    padding: 120px 25px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(111, 42, 94, .30),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 75%,
+            rgba(164, 113, 61, .12),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            #2c0d26,
+            #160812 75%
+        );
+
+    color: #fff5df;
+}
+
+
+/* Halo décoratif */
+
+.dress-code-section::before {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    top: -250px;
+    right: -200px;
+
+    border: 1px solid rgba(213, 173, 96, .12);
+
+    border-radius: 50%;
+}
+
+
+.dress-code-container {
+    position: relative;
+
+    z-index: 2;
+
+    width: min(1100px, 100%);
+
+    margin: auto;
+}
+
+
+/* =========================================================
+   TITRE
+========================================================= */
+
+.dress-code-header {
+    max-width: 650px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+
+.dress-small-title {
+    color: #d5ad60;
+
+    font-size: 10px;
+
+    letter-spacing: 6px;
+}
+
+
+.dress-code-header h2 {
+    margin-top: 5px;
+
+    font-family: "Italianno", cursive;
+
+    font-size: clamp(75px, 9vw, 120px);
+
+    line-height: 1;
+
+    font-weight: 400;
+
+    color: #f1d79b;
+}
+
+
+.dress-ornament {
+    margin: 15px auto 20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: #d5ad60;
+}
+
+
+.dress-ornament span:first-child,
+.dress-ornament span:last-child {
+    width: 90px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d5ad60
+        );
+}
+
+
+.dress-ornament span:last-child {
+    background:
+        linear-gradient(
+            90deg,
+            #d5ad60,
+            transparent
+        );
+}
+
+
+.dress-ornament span:nth-child(2) {
+    font-size: 7px;
+}
+
+
+.dress-intro {
+    color: rgba(255, 245, 223, .72);
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   PALETTE
+========================================================= */
+
+.color-palette {
+    margin-top: 65px;
+
+    text-align: center;
+}
+
+
+.palette-title {
+    margin-bottom: 25px;
+
+    color: rgba(241, 215, 155, .75);
+
+    font-size: 9px;
+
+    letter-spacing: 5px;
+}
+
+
+.colors {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 30px;
+}
+
+
+.color-item {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.color-circle {
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    border:
+        2px solid
+        rgba(255,255,255,.20);
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,.20);
+}
+
+
+.color-item span {
+    color: rgba(255,255,255,.65);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+/* Couleurs */
+
+.deep-purple {
+    background: #4a173f;
+}
+
+.lavender {
+    background: #b39acb;
+}
+
+.champagne {
+    background: #dcc49a;
+}
+
+.wedding-gold {
+    background: #c29a50;
+}
+
+.ivory {
+    background: #f8f2e7;
+}
+
+
+/* =========================================================
+   CARTES TENUES
+========================================================= */
+
+.outfit-grid {
+    width: min(900px, 100%);
+
+    margin: 75px auto 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+.outfit-card {
+    position: relative;
+
+    min-height: 390px;
+
+    padding: 55px 45px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    border:
+        1px solid
+        rgba(213, 173, 96, .30);
+
+    background:
+        rgba(255,255,255,.025);
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform .4s ease,
+        border-color .4s ease;
+}
+
+
+.outfit-card:hover {
+    transform: translateY(-8px);
+
+    border-color:
+        rgba(213, 173, 96, .65);
+}
+
+
+.outfit-number {
+    position: absolute;
+
+    top: 20px;
+    right: 22px;
+
+    color:
+        rgba(213, 173, 96, .25);
+
+    font-size: 30px;
+}
+
+
+.outfit-subtitle {
+    color: #d5ad60;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+}
+
+
+.outfit-card h3 {
+    margin-top: 8px;
+
+    font-family: "Italianno", cursive;
+
+    font-size: 47px;
+
+    font-weight: 400;
+
+    color: #f1d79b;
+}
+
+
+.outfit-line {
+    width: 55px;
+    height: 1px;
+
+    margin: 18px auto;
+
+    background: #b58a45;
+}
+
+
+.outfit-main {
+    color: #ffffff;
+
+    font-size: 19px;
+}
+
+
+.outfit-description {
+    max-width: 310px;
+
+    margin-top: 10px;
+
+    color: rgba(255,255,255,.58);
+
+    font-size: 15px;
+
+    line-height: 1.6;
+}
+
+
+/* Deuxième carte */
+
+.featured-outfit {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(213,173,96,.10),
+            rgba(255,255,255,.02)
+        );
+}
+
+
+/* =========================================================
+   MINI PALETTE
+========================================================= */
+
+.mini-colors {
+    margin-top: 25px;
+
+    display: flex;
+
+    gap: 8px;
+}
+
+
+.mini-colors span {
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(255,255,255,.25);
+}
+
+
+.mini-lavender {
+    background: #b39acb;
+}
+
+
+.mini-gold {
+    background: #c29a50;
+}
+
+
+.mini-champagne {
+    background: #dcc49a;
+}
+
+
+.mini-purple {
+    background: #5b204f;
+}
+
+
+/* =========================================================
+   INVITÉS
+========================================================= */
+
+.guest-dress-code {
+    width: min(800px, 100%);
+
+    margin: 60px auto 0;
+
+    padding: 35px 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 35px;
+
+    border-top:
+        1px solid
+        rgba(213,173,96,.25);
+
+    border-bottom:
+        1px solid
+        rgba(213,173,96,.25);
+}
+
+
+.guest-symbol {
+    flex-shrink: 0;
+
+    width: 95px;
+    height: 95px;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+        1px solid
+        rgba(213,173,96,.55);
+
+    border-radius: 50%;
+
+    font-family: "Italianno", cursive;
+
+    color: #f1d79b;
+
+    font-size: 30px;
+}
+
+
+.guest-symbol span {
+    color: #d5ad60;
+}
+
+
+.guest-content {
+    text-align: left;
+}
+
+
+.guest-small {
+    color: #d5ad60;
+
+    font-size: 8px;
+
+    letter-spacing: 4px;
+}
+
+
+.guest-content h3 {
+    margin-top: 5px;
+
+    font-family: "Italianno", cursive;
+
+    color: #f1d79b;
+
+    font-size: 42px;
+
+    font-weight: 400;
+}
+
+
+.guest-content p {
+    margin-top: 5px;
+
+    color: rgba(255,255,255,.62);
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   MOBILE DRESS CODE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .dress-code-section {
+        padding:
+            85px
+            18px;
+    }
+
+
+    .dress-code-header h2 {
+        font-size: 80px;
+    }
+
+
+    .colors {
+        gap: 20px;
+    }
+
+
+    .color-circle {
+        width: 45px;
+        height: 45px;
+    }
+
+
+    .color-item span {
+        font-size: 8px;
+    }
+
+
+    .outfit-grid {
+        grid-template-columns: 1fr;
+
+        margin-top: 55px;
+    }
+
+
+    .outfit-card {
+        min-height: 350px;
+
+        padding:
+            45px
+            25px;
+    }
+
+
+    .guest-dress-code {
+        flex-direction: column;
+
+        padding:
+            35px
+            20px;
+
+        text-align: center;
+    }
+
+
+    .guest-content {
+        text-align: center;
+    }
+
+}
+
+/* =========================================================
+   RSVP
+========================================================= */
+
+.rsvp-section {
+    position: relative;
+
+    padding: 120px 20px;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(181, 138, 69, .10),
+            transparent 35%
+        ),
+        #f8f2e7;
+
+    overflow: hidden;
+}
+
+
+.rsvp-container {
+    width: min(900px, 100%);
+
+    margin: auto;
+}
+
+
+/* =========================================================
+   TITRE
+========================================================= */
+
+.rsvp-header {
+    max-width: 650px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+
+.rsvp-small-title {
+    color: #a87836;
+
+    font-size: 9px;
+
+    letter-spacing: 5px;
+}
+
+
+.rsvp-header h2 {
+    margin-top: 5px;
+
+    font-family: "Italianno", cursive;
+
+    color: #4b193f;
+
+    font-size: clamp(80px, 10vw, 125px);
+
+    font-weight: 400;
+
+    line-height: .9;
+}
+
+
+.rsvp-ornament {
+    margin: 20px auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    color: #b58a45;
+}
+
+
+.rsvp-ornament span:first-child,
+.rsvp-ornament span:last-child {
+    width: 75px;
+
+    height: 1px;
+
+    background: #b58a45;
+}
+
+
+.rsvp-header h3 {
+    font-family: "Cormorant Garamond", serif;
+
+    color: #4b193f;
+
+    font-size: 25px;
+
+    font-weight: 500;
+}
+
+
+.rsvp-header p {
+    max-width: 560px;
+
+    margin: 15px auto 0;
+
+    color: #786575;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   CARTE FORMULAIRE
+========================================================= */
+
+.rsvp-card {
+    position: relative;
+
+    margin-top: 55px;
+
+    padding: 60px;
+
+    background:
+        rgba(255, 253, 248, .92);
+
+    border:
+        1px solid
+        rgba(181, 138, 69, .35);
+
+    box-shadow:
+        0 30px 90px
+        rgba(63, 25, 53, .10);
+}
+
+
+.rsvp-card::before,
+.rsvp-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 40px;
+    height: 40px;
+}
+
+
+.rsvp-card::before {
+    top: 15px;
+    left: 15px;
+
+    border-top:
+        1px solid #b58a45;
+
+    border-left:
+        1px solid #b58a45;
+}
+
+
+.rsvp-card::after {
+    right: 15px;
+    bottom: 15px;
+
+    border-right:
+        1px solid #b58a45;
+
+    border-bottom:
+        1px solid #b58a45;
+}
+
+
+/* =========================================================
+   FORMULAIRE
+========================================================= */
+
+.form-group {
+    margin-bottom: 30px;
+}
+
+
+.form-group label,
+.form-title {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #4b193f;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: .5px;
+}
+
+
+.form-group label span {
+    color: #a18b9b;
+
+    font-weight: 400;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 15px 17px;
+
+    border:
+        1px solid
+        rgba(75, 25, 63, .18);
+
+    outline: none;
+
+    background:
+        rgba(255,255,255,.75);
+
+    color: #4b193f;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 16px;
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+
+.form-group textarea {
+    resize: vertical;
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #b58a45;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(181, 138, 69, .08);
+}
+
+
+/* =========================================================
+   LIGNES
+========================================================= */
+
+.form-row {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+/* =========================================================
+   PRÉSENCE
+========================================================= */
+
+.attendance-options {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-top: 15px;
+}
+
+
+.attendance-card {
+    cursor: pointer;
+}
+
+
+.attendance-card input {
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+.attendance-content {
+    min-height: 145px;
+
+    padding: 25px 15px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    border:
+        1px solid
+        rgba(181, 138, 69, .30);
+
+    transition:
+        all .35s ease;
+}
+
+
+.attendance-icon {
+    margin-bottom: 8px;
+
+    color: #b58a45;
+
+    font-size: 24px;
+}
+
+
+.attendance-content strong {
+    color: #4b193f;
+
+    font-size: 18px;
+}
+
+
+.attendance-content small {
+    margin-top: 4px;
+
+    color: #8e7c89;
+}
+
+
+.attendance-card:hover
+.attendance-content {
+    border-color: #b58a45;
+
+    transform:
+        translateY(-3px);
+}
+
+
+.attendance-card input:checked
++ .attendance-content {
+
+    color: #f1d79b;
+
+    border-color: #4b193f;
+
+    background:
+        linear-gradient(
+            145deg,
+            #4b193f,
+            #2b0e27
+        );
+
+    box-shadow:
+        0 12px 35px
+        rgba(75, 25, 63, .18);
+}
+
+
+.attendance-card input:checked
++ .attendance-content strong {
+    color: #f1d79b;
+}
+
+
+.attendance-card input:checked
++ .attendance-content small {
+    color:
+        rgba(255,255,255,.65);
+}
+
+
+/* =========================================================
+   BOUTON
+========================================================= */
+
+.rsvp-submit-container {
+    margin-top: 40px;
+
+    text-align: center;
+}
+
+
+.rsvp-submit {
+    min-width: 280px;
+
+    padding: 17px 30px;
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    cursor: pointer;
+
+    border:
+        1px solid #b58a45;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4b193f,
+            #2b0e27
+        );
+
+    color: #f1d79b;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+
+.rsvp-submit:hover {
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(75, 25, 63, .25);
+}
+
+
+.submit-heart {
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   CONFIRMATION
+========================================================= */
+
+.rsvp-success {
+    display: none;
+
+    padding: 40px 20px;
+
+    text-align: center;
+}
+
+
+.rsvp-success.show {
+    display: block;
+
+    animation:
+        rsvpSuccess .7s ease;
+}
+
+
+.success-heart {
+    color: #b58a45;
+
+    font-size: 35px;
+}
+
+
+.rsvp-success h3 {
+    margin-top: 5px;
+
+    font-family:
+        "Italianno",
+        cursive;
+
+    color: #4b193f;
+
+    font-size: 60px;
+
+    font-weight: 400;
+}
+
+
+.rsvp-success p {
+    color: #786575;
+}
+
+
+.rsvp-success > span {
+    display: block;
+
+    margin-top: 12px;
+
+    font-family:
+        "Italianno",
+        cursive;
+
+    color: #b58a45;
+
+    font-size: 30px;
+}
+
+
+@keyframes rsvpSuccess {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .rsvp-section {
+        padding:
+            85px
+            15px;
+    }
+
+
+    .rsvp-card {
+        padding:
+            40px
+            20px;
+    }
+
+
+    .attendance-options {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .form-row {
+        grid-template-columns:
+            1fr;
+
+        gap: 0;
+    }
+
+
+    .rsvp-submit {
+        width: 100%;
+
+        min-width: 0;
+    }
+
+}
+
+/* =========================================================
+   PHOTO RSVP
+========================================================= */
+
+.rsvp-photo {
+    position: relative;
+
+    width: min(1100px, 94%);
+    height: 520px;
+
+    margin:
+        0 auto
+        100px;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        rgba(181, 138, 69, .45);
+
+    box-shadow:
+        0 30px 80px
+        rgba(63, 25, 53, .15);
+}
+
+
+.rsvp-photo img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transition:
+        transform 8s ease;
+}
+
+
+.rsvp-photo:hover img {
+    transform: scale(1.04);
+}
+
+
+/* Dégradé élégant */
+
+.rsvp-photo-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(20, 5, 17, .05) 30%,
+            rgba(30, 8, 26, .30) 65%,
+            rgba(30, 8, 26, .85) 100%
+        );
+}
+
+
+/* Texte sur la photo */
+
+.rsvp-photo-content {
+    position: absolute;
+
+    left: 50%;
+    bottom: 45px;
+
+    width: 90%;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    color: #fff5df;
+}
+
+
+.rsvp-photo-content span {
+    display: block;
+
+    font-family:
+        "Italianno",
+        cursive;
+
+    color: #f1d79b;
+
+    font-size: 55px;
+
+    line-height: 1;
+}
+
+
+.rsvp-photo-content p {
+    max-width: 500px;
+
+    margin:
+        8px auto 0;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 20px;
+
+    font-style: italic;
+
+    letter-spacing: .5px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .rsvp-photo {
+        width: calc(100% - 30px);
+
+        height: 480px;
+
+        margin-bottom: 70px;
+    }
+
+
+    .rsvp-photo img {
+        object-position: center;
+    }
+
+
+    .rsvp-photo-content {
+        bottom: 30px;
+    }
+
+
+    .rsvp-photo-content span {
+        font-size: 48px;
+    }
+
+
+    .rsvp-photo-content p {
+        padding:
+            0 15px;
+
+        font-size: 17px;
+    }
+
+}
+
+/* =========================================================
+   FOOTER FINAL
+========================================================= */
+
+.wedding-footer {
+    position: relative;
+
+    padding:
+        100px 20px
+        55px;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(100, 35, 85, .35),
+            transparent 45%
+        ),
+        linear-gradient(
+            180deg,
+            #250b20,
+            #120710
+        );
+
+    color: #fff5df;
+}
+
+
+/* Cercle décoratif */
+
+.wedding-footer::before {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    top: -350px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    border:
+        1px solid
+        rgba(213, 173, 96, .12);
+
+    border-radius: 50%;
+}
+
+
+/* Décoration supérieure */
+
+.footer-decoration {
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+
+.footer-decoration span:first-child,
+.footer-decoration span:last-child {
+    width: 85px;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d5ad60
+        );
+}
+
+
+.footer-decoration span:last-child {
+    background:
+        linear-gradient(
+            90deg,
+            #d5ad60,
+            transparent
+        );
+}
+
+
+.footer-heart {
+    color: #d5ad60;
+
+    font-size: 11px;
+}
+
+
+/* M & M */
+
+.footer-monogram {
+    font-family:
+        "Italianno",
+        cursive;
+
+    color: #f1d79b;
+
+    font-size: 70px;
+
+    line-height: 1;
+}
+
+
+.footer-monogram span {
+    color: #d5ad60;
+
+    font-size: 45px;
+}
+
+
+/* Marc & Murielle */
+
+.wedding-footer h2 {
+    margin-top: 10px;
+
+    font-family:
+        "Italianno",
+        cursive;
+
+    color: #f1d79b;
+
+    font-size:
+        clamp(
+            55px,
+            7vw,
+            85px
+        );
+
+    font-weight: 400;
+}
+
+
+/* Date */
+
+.footer-date {
+    margin-top: 5px;
+
+    color: #d5ad60;
+
+    font-size: 11px;
+
+    letter-spacing: 7px;
+}
+
+
+/* Verset */
+
+.footer-verse {
+    max-width: 600px;
+
+    margin:
+        45px auto
+        0;
+
+    padding:
+        30px
+        20px;
+
+    border-top:
+        1px solid
+        rgba(213, 173, 96, .20);
+
+    border-bottom:
+        1px solid
+        rgba(213, 173, 96, .20);
+
+    color:
+        rgba(255, 245, 223, .78);
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 19px;
+
+    font-style: italic;
+
+    line-height: 1.6;
+}
+
+
+.footer-verse cite {
+    display: block;
+
+    margin-top: 12px;
+
+    color: #d5ad60;
+
+    font-size: 10px;
+
+    font-style: normal;
+
+    letter-spacing: 3px;
+}
+
+
+/* Message final */
+
+.footer-final-message {
+    margin-top: 45px;
+}
+
+
+.footer-final-message span {
+    color: #d5ad60;
+
+    font-size: 8px;
+
+    letter-spacing: 5px;
+}
+
+
+.footer-final-message p {
+    margin-top: 8px;
+
+    color:
+        rgba(255,255,255,.45);
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .wedding-footer {
+        padding:
+            80px 20px
+            45px;
+    }
+
+
+    .footer-monogram {
+        font-size: 60px;
+    }
+
+
+    .wedding-footer h2 {
+        font-size: 58px;
+    }
+
+
+    .footer-date {
+        letter-spacing: 5px;
+    }
+
+
+    .footer-verse {
+        margin-top: 35px;
+
+        font-size: 17px;
+    }
+
+}

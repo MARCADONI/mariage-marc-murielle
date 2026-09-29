@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Mariage de Marc et Murielle - 2 janvier 2027"
+    >
+
+    <title>Marc & Murielle | 02 Janvier 2027</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Italianno&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+
+<body>
+
+<!-- ======================================================
+     PAGE PRINCIPALE DU MARIAGE
+======================================================= -->
+
+<main>
+
+    <!-- ==================================================
+         HERO
+    =================================================== -->
+
+    <section
+        class="wedding-hero"
+        id="accueil"
+    >
+
+        <!-- ==============================================
+             PARTIE GAUCHE : PHOTO
+        =============================================== -->
+
+        <div class="hero-photo">
+
+            <img
+                src="images/couple/photo-principale.png"
+                alt="Marc et Murielle"
+            >
+
+            <!-- Dégradé entre photo et contenu -->
+            <div class="photo-overlay"></div>
+
+        </div>
+
+
+        <!-- ==============================================
+             PARTIE DROITE : INFORMATIONS
+        =============================================== -->
+
+        <div class="hero-information">
+
+            <!-- Décoration lumineuse -->
+            <div class="hero-glow"></div>
+
+
+            <!-- Contenu -->
+            <div class="hero-content">
+
+                <!-- Petit titre -->
+
+                <p class="wedding-label">
+                    NOUS NOUS MARIONS
+                </p>
+
+
+                <!-- Petit ornement -->
+
+                <div class="top-ornament">
+
+                    <span></span>
+
+                    <span class="heart">
+                        ♥
+                    </span>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- Noms -->
+
+                <h1 class="couple-name">
+
+                    Marc
+
+                    <span class="ampersand">
+                        &
+                    </span>
+
+                    Murielle
+
+                </h1>
+
+
+                <!-- Ligne décorative -->
+
+                <div class="name-decoration">
+
+                    <span></span>
+
+                    <span>
+                        ♥
+                    </span>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- Message -->
+
+                <p class="love-message">
+                    Deux cœurs, une promesse, une vie.
+                </p>
+
+
+                <!-- ======================================
+                     MUSIQUE
+                ======================================= -->
+
+                <button
+                    class="music-button"
+                    id="musicButton"
+                    type="button"
+                    aria-label="Jouer la musique"
+                >
+
+                    <span
+                        class="music-icon"
+                        id="musicIcon"
+                    >
+                        ▶
+                    </span>
+
+                    <span class="music-note">
+                        ♪
+                    </span>
+
+                    <span id="musicText">
+                        JOUER LA MUSIQUE
+                    </span>
+
+                </button>
+
+
+                <!-- Audio -->
+
+                <audio
+                    id="weddingMusic"
+                    loop
+                    preload="metadata"
+                >
+
+                    <source
+                        src="audio/musique-mariage.mp3"
+                        type="audio/mpeg"
+                    >
+
+                </audio>
+
+
+                <!-- ======================================
+                     DATE
+                ======================================= -->
+
+                <div class="wedding-date-card">
+
+
+                    <!-- JOUR -->
+
+                    <div class="date-column">
+
+                        <span class="date-icon">
+                            ♡
+                        </span>
+
+                        <span class="date-label">
+                            SAMEDI
+                        </span>
+
+                        <strong class="date-number">
+                            02
+                        </strong>
+
+                    </div>
+
+
+                    <div class="date-divider"></div>
+
+
+                    <!-- MOIS / ANNÉE -->
+
+                    <div class="date-column">
+
+                        <span class="date-icon">
+                            ♡
+                        </span>
+
+                        <span class="date-label">
+                            JANVIER
+                        </span>
+
+                        <strong class="date-year">
+                            2027
+                        </strong>
+
+                    </div>
+
+
+                    <div class="date-divider"></div>
+
+
+                    <!-- HEURE -->
+
+                    <div class="date-column">
+
+                        <span class="date-icon">
+                            ◷
+                        </span>
+
+                        <span class="date-label">
+                            À
+                        </span>
+
+                        <strong class="date-time">
+                            14 H 00
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ======================================
+                     COUNTDOWN TITRE
+                ======================================= -->
+
+                <div class="countdown-heading">
+
+                    <span></span>
+
+                    <p>
+                        AVANT DE NOUS DIRE OUI
+                    </p>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- ======================================
+                     COMPTE À REBOURS
+                ======================================= -->
+
+                <div
+                    class="countdown"
+                    id="countdown"
+                >
+
+
+                    <!-- JOURS -->
+
+                    <div class="countdown-item">
+
+                        <strong id="days">
+                            000
+                        </strong>
+
+                        <span>
+                            JOURS
+                        </span>
+
+                    </div>
+
+
+                    <div class="countdown-separator">
+                        :
+                    </div>
+
+
+                    <!-- HEURES -->
+
+                    <div class="countdown-item">
+
+                        <strong id="hours">
+                            00
+                        </strong>
+
+                        <span>
+                            HEURES
+                        </span>
+
+                    </div>
+
+
+                    <div class="countdown-separator">
+                        :
+                    </div>
+
+
+                    <!-- MINUTES -->
+
+                    <div class="countdown-item">
+
+                        <strong id="minutes">
+                            00
+                        </strong>
+
+                        <span>
+                            MINUTES
+                        </span>
+
+                    </div>
+
+
+                    <div class="countdown-separator">
+                        :
+                    </div>
+
+
+                    <!-- SECONDES -->
+
+                    <div class="countdown-item">
+
+                        <strong id="seconds">
+                            00
+                        </strong>
+
+                        <span>
+                            SECONDES
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ======================================
+                     DÉCOUVRIR
+                ======================================= -->
+
+                <a
+                    href="#notre-journee"
+                    class="discover-button"
+                >
+
+                    <span class="discover-arrow">
+                        ↓
+                    </span>
+
+                    <span>
+                        DÉCOUVRIR NOTRE JOURNÉE
+                    </span>
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         SECTION SUIVANTE
+         On la construira après
+    =================================================== -->
+
+    <!-- ==================================================
+     NOTRE JOURNÉE
+=================================================== -->
+
+<section class="our-day" id="notre-journee">
+
+    <div class="day-container">
+
+        <!-- TITRE -->
+
+        <div class="section-introduction reveal">
+
+            <span class="section-small-title">
+                MARC & MURIELLE
+            </span>
+
+            <h2>
+                Notre journée
+            </h2>
+
+            <div class="section-decoration">
+                <span></span>
+                <span>♥</span>
+                <span></span>
+            </div>
+
+            <p>
+                Chaque instant de cette journée a été pensé
+                pour célébrer notre amour, notre foi et la joie
+                de vous avoir à nos côtés.
+            </p>
+
+        </div>
+
+
+        <!-- ==========================================
+             TIMELINE
+        =========================================== -->
+
+        <div class="wedding-timeline">
+
+
+            <!-- ======================================
+                 ÉVÉNEMENT 01
+                 MARIAGE CIVIL
+            ======================================= -->
+
+            <article class="timeline-event reveal">
+
+                <div class="timeline-marker">
+                    <span>01</span>
+                </div>
+
+                <div class="timeline-card">
+
+                    <span class="event-number">
+                        PREMIER MOMENT
+                    </span>
+
+                    <div class="event-icon">
+                        ♡
+                    </div>
+
+                    <h3>
+                        Mariage civil
+                    </h3>
+
+                    <div class="event-time">
+                        10 H 00
+                    </div>
+
+                    <div class="event-divider"></div>
+
+                    <p class="event-place">
+                        Hôtel de Ville
+                    </p>
+
+                    <p class="event-address">
+                        Gagnoa, Côte d’Ivoire
+                    </p>
+
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=3220%20rue%20France-Prime"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="location-button"
+                    >
+                        <span class="location-icon">⌖</span>
+                        VOIR L'ITINÉRAIRE
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ======================================
+                 ÉVÉNEMENT 02
+                 ÉGLISE
+            ======================================= -->
+
+            <article class="timeline-event reveal">
+
+                <div class="timeline-marker">
+                    <span>02</span>
+                </div>
+
+                <div class="timeline-card featured-event">
+
+                    <span class="event-number">
+                        LE MOMENT SACRÉ
+                    </span>
+
+                    <div class="event-icon">
+                        ♰
+                    </div>
+
+                    <h3>
+                        Bénédiction à l'église
+                    </h3>
+
+                    <div class="event-time">
+                        14 H 00
+                    </div>
+
+                    <div class="event-divider"></div>
+
+                    <p class="event-place">
+                        Église
+                    </p>
+
+                    <p class="event-address">
+                        Gagnoa, Côte d’Ivoire
+                    </p>
+
+                    <!-- VERSET -->
+
+                    <blockquote class="bible-verse">
+
+                        <span class="quote-mark">
+                            “
+                        </span>
+
+                        <p>
+                            Que l'amour soit le lien
+                            qui vous unisse parfaitement.
+                        </p>
+
+                        <cite>
+                            — Colossiens 3:14
+                        </cite>
+
+                    </blockquote>
+
+                    <div class="location-pending">
+                        <span>⌖</span>
+                        LIEU À CONFIRMER
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ======================================
+                 ÉVÉNEMENT 03
+                 RÉCEPTION
+            ======================================= -->
+
+            <article class="timeline-event reveal">
+
+                <div class="timeline-marker">
+                    <span>03</span>
+                </div>
+
+                <div class="timeline-card">
+
+                    <span class="event-number">
+                        CÉLÉBRONS ENSEMBLE
+                    </span>
+
+                    <div class="event-icon">
+                        ◇
+                    </div>
+
+                    <h3>
+                        Réception & dîner
+                    </h3>
+
+                    <div class="event-time">
+                        18 H 00
+                    </div>
+
+                    <div class="event-divider"></div>
+
+                    <p class="event-place">
+                        Fohimat Hotel
+                    </p>
+
+                    <p class="event-address">
+                        Gagnoa, Côte d’Ivoire
+                    </p>
+
+                    <div class="location-pending">
+                        <span>⌖</span>
+                        LIEU À CONFIRMER
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- FIN DE JOURNÉE -->
+
+        <div class="timeline-ending reveal">
+
+            <div class="ending-symbol">
+                M <span>&</span> M
+            </div>
+
+            <p>
+                02 · 01 · 2027
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==================================================
+     DRESS CODE
+=================================================== -->
+
+<section class="dress-code-section" id="dress-code">
+
+    <div class="dress-code-container">
+
+        <!-- INTRODUCTION -->
+
+        <div class="dress-code-header reveal">
+
+            <span class="dress-small-title">
+                TENUE & ÉLÉGANCE
+            </span>
+
+            <h2>
+                Dress Code
+            </h2>
+
+            <div class="dress-ornament">
+                <span></span>
+                <span>◆</span>
+                <span></span>
+            </div>
+
+            <p class="dress-intro">
+                Pour célébrer cette journée avec nous,
+                laissez-vous inspirer par notre univers
+                violet, or et champagne.
+            </p>
+
+        </div>
+
+
+        <!-- ==========================================
+             PALETTE
+        =========================================== -->
+
+        <div class="color-palette reveal">
+
+            <p class="palette-title">
+                NOTRE PALETTE
+            </p>
+
+            <div class="colors">
+
+                <div class="color-item">
+
+                    <div class="color-circle deep-purple"></div>
+
+                    <span>
+                        Violet profond
+                    </span>
+
+                </div>
+
+
+                <div class="color-item">
+
+                    <div class="color-circle lavender"></div>
+
+                    <span>
+                        Lavande
+                    </span>
+
+                </div>
+
+
+                <div class="color-item">
+
+                    <div class="color-circle champagne"></div>
+
+                    <span>
+                        Champagne
+                    </span>
+
+                </div>
+
+
+                <div class="color-item">
+
+                    <div class="color-circle wedding-gold"></div>
+
+                    <span>
+                        Or
+                    </span>
+
+                </div>
+
+
+                <div class="color-item">
+
+                    <div class="color-circle ivory"></div>
+
+                    <span>
+                        Ivoire
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             TENUES
+        =========================================== -->
+
+        <div class="outfit-grid">
+
+
+            <!-- DEMOISELLES -->
+
+            <article class="outfit-card reveal">
+
+                <div class="outfit-number">
+                    01
+                </div>
+
+                <span class="outfit-subtitle">
+                    POUR ELLES
+                </span>
+
+                <h3>
+                    Demoiselles d'honneur
+                </h3>
+
+                <div class="outfit-line"></div>
+
+                <p class="outfit-main">
+                    Robe violet lavande
+                </p>
+
+                <p class="outfit-description">
+                    Une tenue élégante et raffinée
+                    dans les nuances lavande de notre
+                    palette.
+                </p>
+
+                <div class="mini-colors">
+
+                    <span class="mini-lavender"></span>
+                    <span class="mini-gold"></span>
+
+                </div>
+
+            </article>
+
+
+            <!-- GARÇONS -->
+
+            <article class="outfit-card featured-outfit reveal">
+
+                <div class="outfit-number">
+                    02
+                </div>
+
+                <span class="outfit-subtitle">
+                    POUR EUX
+                </span>
+
+                <h3>
+                    Garçons d'honneur
+                </h3>
+
+                <div class="outfit-line"></div>
+
+                <p class="outfit-main">
+                    Costume champagne doré
+                </p>
+
+                <p class="outfit-description">
+                    Costume élégant accompagné
+                    d'accessoires violets pour rappeler
+                    les couleurs de notre célébration.
+                </p>
+
+                <div class="mini-colors">
+
+                    <span class="mini-champagne"></span>
+                    <span class="mini-purple"></span>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- ==========================================
+             INVITÉS
+        =========================================== -->
+
+        <div class="guest-dress-code reveal">
+
+            <div class="guest-symbol">
+                M <span>&</span> M
+            </div>
+
+            <div class="guest-content">
+
+                <span class="guest-small">
+                    POUR NOS INVITÉS
+                </span>
+
+                <h3>
+                    Élégant & Raffiné
+                </h3>
+
+                <p>
+                    Nous vous invitons à choisir une tenue
+                    élégante inspirée de notre palette.
+                    Violet, champagne, doré et tons neutres
+                    sont les bienvenus.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==================================================
+     RSVP
+=================================================== -->
+
+<section class="rsvp-section" id="rsvp">
+
+    <div class="rsvp-photo reveal">
+
+    <img
+        src="images/couple/photo-rsvp.jpg"
+        alt="Marc et Murielle"
+    >
+
+    <div class="rsvp-photo-overlay"></div>
+
+    <div class="rsvp-photo-content">
+        <span>M & M</span>
+
+        <p>
+            Nous avons hâte de célébrer
+            ce moment avec vous.
+        </p>
+    </div>
+
+</div>
+
+    <div class="rsvp-container">
+
+        <!-- INTRODUCTION -->
+
+        <div class="rsvp-header reveal">
+
+            <span class="rsvp-small-title">
+                VOTRE PRÉSENCE COMPTE
+            </span>
+
+            <h2>RSVP</h2>
+
+            <div class="rsvp-ornament">
+                <span></span>
+                <span>♥</span>
+                <span></span>
+            </div>
+
+            <h3>Serez-vous des nôtres ?</h3>
+
+            <p>
+                Nous serions heureux de partager cette journée
+                inoubliable avec vous. Merci de confirmer votre
+                présence en remplissant le formulaire ci-dessous.
+            </p>
+
+        </div>
+
+
+        <!-- FORMULAIRE -->
+
+        <div class="rsvp-card reveal">
+
+            <form id="rsvpForm">
+
+                <!-- PRÉSENCE -->
+
+                <div class="form-group">
+
+                    <label class="form-title">
+                        Serez-vous présent(e) ?
+                    </label>
+
+                    <div class="attendance-options">
+
+                        <label class="attendance-card">
+
+                            <input
+                                type="radio"
+                                name="attendance"
+                                value="oui"
+                                required
+                            >
+
+                            <span class="attendance-content">
+
+                                <span class="attendance-icon">
+                                    ♥
+                                </span>
+
+                                <strong>
+                                    Avec joie !
+                                </strong>
+
+                                <small>
+                                    Je serai présent(e)
+                                </small>
+
+                            </span>
+
+                        </label>
+
+
+                        <label class="attendance-card">
+
+                            <input
+                                type="radio"
+                                name="attendance"
+                                value="non"
+                                required
+                            >
+
+                            <span class="attendance-content">
+
+                                <span class="attendance-icon">
+                                    ♡
+                                </span>
+
+                                <strong>
+                                    Avec regret
+                                </strong>
+
+                                <small>
+                                    Je ne pourrai pas être présent(e)
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOM -->
+
+                <div class="form-group">
+
+                    <label for="guestName">
+                        Nom et prénom
+                    </label>
+
+                    <input
+                        type="text"
+                        id="guestName"
+                        name="guestName"
+                        placeholder="Votre nom et prénom"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- INFORMATIONS SI PRÉSENT -->
+
+                <div id="attendanceDetails">
+
+                    <div class="form-row">
+
+                        <!-- NOMBRE DE PERSONNES -->
+
+                        <div class="form-group">
+
+                            <label for="guestCount">
+                                Nombre de personnes
+                            </label>
+
+                            <select
+                                id="guestCount"
+                                name="guestCount"
+                            >
+                                <option value="1">
+                                    1 personne
+                                </option>
+
+                                <option value="2">
+                                    2 personnes
+                                </option>
+
+                                <option value="3">
+                                    3 personnes
+                                </option>
+
+                                <option value="4">
+                                    4 personnes
+                                </option>
+
+                                <option value="5">
+                                    5 personnes
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- ACCOMPAGNATEUR -->
+
+                        <div class="form-group">
+
+                            <label for="companionName">
+                                Accompagnateur(s)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="companionName"
+                                name="companionName"
+                                placeholder="Nom(s) des accompagnateurs"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESTRICTIONS -->
+
+                    <div class="form-group">
+
+                        <label for="dietary">
+                            Allergies ou restrictions alimentaires
+                        </label>
+
+                        <textarea
+                            id="dietary"
+                            name="dietary"
+                            rows="3"
+                            placeholder="Ex. : sans lactose, allergie aux arachides..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+
+                <div class="form-group">
+
+                    <label for="guestMessage">
+                        Un petit mot pour les mariés
+                        <span>(facultatif)</span>
+                    </label>
+
+                    <textarea
+                        id="guestMessage"
+                        name="guestMessage"
+                        rows="4"
+                        placeholder="Écrivez-nous un petit mot..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- BOUTON -->
+
+                <div class="rsvp-submit-container">
+
+                    <button
+                        type="submit"
+                        class="rsvp-submit"
+                    >
+
+                        <span>
+                            CONFIRMER MA PRÉSENCE
+                        </span>
+
+                        <span class="submit-heart">
+                            ♥
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- MESSAGE DE CONFIRMATION -->
+
+                <div
+                    class="rsvp-success"
+                    id="rsvpSuccess"
+                >
+
+                    <div class="success-heart">
+                        ♥
+                    </div>
+
+                    <h3>
+                        Merci !
+                    </h3>
+
+                    <p>
+                        Votre réponse a bien été prise en compte.
+                    </p>
+
+                    <span>
+                        Marc & Murielle
+                    </span>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+       
+    </section>
+
+<!-- ==================================================
+     FOOTER FINAL
+=================================================== -->
+
+<footer class="wedding-footer">
+
+    <div class="footer-decoration">
+        <span></span>
+        <span class="footer-heart">♥</span>
+        <span></span>
+    </div>
+
+    <div class="footer-monogram">
+        M <span>&</span> M
+    </div>
+
+    <h2>Marc & Murielle</h2>
+
+    <p class="footer-date">
+        02 · 01 · 2027
+    </p>
+
+    <blockquote class="footer-verse">
+        « Que l'amour soit le lien qui vous unisse parfaitement. »
+        <cite>Colossiens 3:14</cite>
+    </blockquote>
+
+    <div class="footer-final-message">
+        <span>AVEC AMOUR</span>
+        <p>Merci de faire partie de notre histoire.</p>
+    </div>
+
+</footer>
+</main>
+
+
+<!-- ======================================================
+     JAVASCRIPT
+======================================================= -->
+
+<script src="js/main.js"></script>
+<script src="js/countdown.js"></script>
+<script src="js/rsvp.js"></script>
+
+</body>
+
+</html>
